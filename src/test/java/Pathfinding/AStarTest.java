@@ -64,6 +64,20 @@ public class AStarTest {
     }
 
     @Test
+    void testDiagonalMoveIsBlockedWhenOnlyOneSideCellIsBlocked() {
+        int[][] map = {
+                {0, 1},
+                {0, 0}
+        };
+
+        List<int[]> path = AStar.findPath(map, 0, 0, 1, 1);
+
+        assertEquals(2, path.size(), "One blocked side cell should force the path around the corner");
+        assertArrayEquals(new int[]{1, 0}, path.get(0));
+        assertArrayEquals(new int[]{1, 1}, path.get(1));
+    }
+
+    @Test
     void testBoundaryAndEdgeOfMapCase() {
         int[][] map = {
                 {0, 0, 0},
