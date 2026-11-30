@@ -134,6 +134,7 @@ public class MenuButton {
     public void dispose() {
         normalTexture.dispose();
         hoverTexture.dispose();
+        disabledTexture.dispose();
     }
 
     public String getLabel() {
