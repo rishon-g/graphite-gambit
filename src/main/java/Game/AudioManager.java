@@ -294,6 +294,7 @@ public class AudioManager implements Disposable {
         if (clickSound != null) clickSound.dispose();
         if (lineSound != null) lineSound.dispose();
         if (doorSound != null) doorSound.dispose();
+        if (winSound != null) winSound.dispose();
         instance = null;
     }
 }
