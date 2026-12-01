@@ -31,8 +31,10 @@ public class MenuButton {
      * @param label the text to display on the button
      * @param x x position on screen
      * @param y y position on screen
+     * @param scale size multiplier applied to the 800x80 base button size
+     * @param disabled true to draw the button greyed out and ignore clicks
+     * @param action the action to run when the button is clicked, or null for none
      */
-
     public MenuButton(String label, float x, float y, double scale, boolean disabled, Runnable action) {
         if (!GdxGame.isTestMode()) {
             this.disabledTexture = new Texture(Gdx.files.internal("images/menu-button-disabled.png"));
