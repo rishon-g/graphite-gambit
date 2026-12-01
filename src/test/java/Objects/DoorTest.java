@@ -3,6 +3,9 @@ package Objects;
 import utils.GameTest;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import Entities.Player;
 
 public class DoorTest extends GameTest {
     @Test
@@ -42,5 +45,16 @@ public class DoorTest extends GameTest {
         // verify the door is statically locked in place
         assertEquals(initialX, door.transform.position.x, "Door should not move (X)");
         assertEquals(initialY, door.transform.position.y, "Door should not move (Y)");
+    }
+
+    @Test
+    public void testPlayerCollide_DoorStaysAndLeavesWorldAlone() {
+        // doors only open through the plot-point cutscene, so touching one must not remove it
+        Door door = new Door(mockWorld, "Left");
+
+        door.playerCollide(mock(Player.class));
+
+        assertFalse(door.dead(), "touching a door should not remove it");
+        verifyNoInteractions(mockWorld);
     }
 }
