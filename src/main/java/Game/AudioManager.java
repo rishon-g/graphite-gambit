@@ -160,6 +160,7 @@ public class AudioManager implements Disposable {
     /**
      * Call every frame from Player.updateInternal().
      * @param isMoving true while any movement key is held
+     * @param slowed true while the player is slowed by ink, which plays the puddle sound instead of the move sound
      */
     public void updateMoveSound(boolean isMoving, boolean slowed) {
         if (!game.isSfxPlaying()) {
