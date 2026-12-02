@@ -41,9 +41,16 @@ public class GdxGame extends Game {
 
     private static boolean testMode = false;
 
+    /**
+     * Switches to headless test mode, where AudioManager, MenuButton and MainMenuScreen skip
+     * loading sounds and textures and ScreenManager sets no screen. It can't be turned back off.
+     */
     public static void setTestMode(){
         testMode = true;
     }
+    /**
+     * @return true once {@link #setTestMode} has been called
+     */
     public static boolean isTestMode(){
         return testMode;
     }
