@@ -20,11 +20,18 @@ public class PlayerData {
 
     private static PlayerData instance;
 
+    /**
+     * Creates fresh save data with level 1 unlocked and no recorded high scores.
+     */
     public PlayerData() {
         levelUnlocked = 1;
         highScores = new ArrayList<>();
     }
 
+    /**
+     * Switches to test mode, where nothing is read from or written to the save file.
+     * There is no way to turn it back off.
+     */
     public static void setTestMode(){
         testMode = true;
     }
