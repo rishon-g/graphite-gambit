@@ -118,6 +118,16 @@ public class AudioManagerTest {
     }
 
     @Test
+    void testStoppingWhileSlowedClearsSlowedState() {
+        am.updateMoveSound(true, true);
+        assertTrue(am.moveWasSlowed);
+
+        am.updateMoveSound(false, true);
+        assertFalse(am.moveWasPlaying);
+        assertFalse(am.moveWasSlowed);
+    }
+
+    @Test
     void testNoMoveSoundWhenSfxDisabled() {
         when(game.isSfxPlaying()).thenReturn(false);
         am.updateMoveSound(true, false);
