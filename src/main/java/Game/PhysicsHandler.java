@@ -26,10 +26,22 @@ public class PhysicsHandler {
         this.height = (int) height;
     }
 
+    /**
+     * Creates the shared handler for a newly loaded world, replacing any previous one.
+     *
+     * @param entities the world's entity list, which the handler keeps a reference to
+     * @param width map width in pixels, used as the right movement bound
+     * @param height map height in pixels, used as the top movement bound
+     */
     public static void CreateHandler(Vector<Entity> entities, int width, int height) {
         instance = new PhysicsHandler(entities, width, height);
     }
 
+    /**
+     * Returns the handler made by the last {@link #CreateHandler} call.
+     *
+     * @return the shared handler, or null if CreateHandler has not been called yet
+     */
     public static PhysicsHandler getInstance() {
         return instance;
     }
