@@ -162,4 +162,23 @@ public class RandomPatrolTest {
 
         assertNull(result);
     }
+
+    @Test
+    void testChoosePatrolTarget_TileReachedOnlyByLeavingTheRadius_IsStillACandidate() {
+        // map[x][y]: a wall at x = 1 with its only gap at y = 3, just outside the radius
+        int[][] map = {
+                {0, 0, 0, 0},
+                {1, 1, 1, 0},
+                {0, 0, 0, 0}
+        };
+
+        boolean pickedPastTheWall = false;
+        for (int i = 0; i < 200 && !pickedPastTheWall; i++) {
+            int[] result = RandomPatrol.choosePatrolTarget(map, 0, 0, 2);
+            assertNotNull(result);
+            pickedPastTheWall = result[0] == 2;
+        }
+
+        assertTrue(pickedPastTheWall);
+    }
 }
