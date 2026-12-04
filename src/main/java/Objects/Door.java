@@ -67,6 +67,13 @@ public class Door extends Entity implements Nonplayer {
         renderTexture(batch, texture);
     }
 
+    /**
+     * Does nothing. PhysicsHandler.shouldBlockEntityMovement already stops the
+     * player walking into a door, and GameWorld removes the doors once the
+     * level's lines have been drawn.
+     *
+     * @param player the player touching this door
+     */
     @Override
     public void playerCollide(Player player) {
 
