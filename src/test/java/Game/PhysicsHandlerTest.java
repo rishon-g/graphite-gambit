@@ -365,4 +365,14 @@ public class PhysicsHandlerTest {
         assertTrue(physics.shouldBlockEntityMovement(eraser, eraser2));
         assertFalse(physics.shouldBlockEntityMovement(null, eraser));
     }
+
+    @Test
+    public void shouldBlockEntityForAnEraserMover(){
+        Eraser eraser = mock(Eraser.class);
+
+        // doors stop enemies as well as the player, but an eraser can walk into the player
+        assertTrue(physics.shouldBlockEntityMovement(eraser, mock(Door.class)));
+        assertFalse(physics.shouldBlockEntityMovement(eraser, mock(Player.class)));
+        assertFalse(physics.shouldBlockEntityMovement(eraser, null));
+    }
 }
