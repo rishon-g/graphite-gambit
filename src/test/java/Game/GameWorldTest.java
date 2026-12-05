@@ -254,6 +254,18 @@ public class GameWorldTest extends GameTest {
         assert(world.currentState == GameState.PAN_OUT); // Should trigger pan-out when all plot points collected
     }
 
+    @Test void lastPlotPointStopsPlayerAndMoveSound(){
+        Player player = new Player(world);
+        world.addEntity(player);
+        player.transform.setVelocity(5, -3);
+        world.plotpoints = 1;
+
+        world.plotPointCollected();
+
+        assert(player.transform.velocity.x == 0 && player.transform.velocity.y == 0);
+        verify(super.mockAudio).updateMoveSound(false, false);
+    }
+
     @Test void holdOutRemovesDoorsAndPlaysDoorSound(){
         Door door = new Door(world, "Left");
         Node node = new Node(world);
