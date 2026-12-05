@@ -1,6 +1,10 @@
 package Objects;
 
 import Entities.Player;
+import Game.GdxGame;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import utils.GameTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -49,5 +53,18 @@ public class ExitPointTest extends GameTest {
         // verify the object is completely static
         assertEquals(initialX, exit.transform.position.x, "exitpoint should not move");
         assertEquals(initialY, exit.transform.position.y, "exitpoint should not move");
+    }
+
+    @Test
+    public void testRender_DrawsTrophyWhiteTintedAtWorldUnitScale() {
+        ExitPoint exit = new ExitPoint(mockWorld);
+        exit.transform.setPosition(512, 640);
+        SpriteBatch batch = mock(SpriteBatch.class);
+
+        exit.render(batch, 0.1f);
+
+        verify(batch).setColor(Color.WHITE);
+        verify(batch).draw(any(Texture.class), eq(512 * GdxGame.UNIT_SCALE), eq(640 * GdxGame.UNIT_SCALE),
+                eq(ExitPoint.DEFAULT_WIDTH * GdxGame.UNIT_SCALE), eq(ExitPoint.DEFAULT_HEIGHT * GdxGame.UNIT_SCALE));
     }
 }
