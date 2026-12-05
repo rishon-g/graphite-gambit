@@ -135,6 +135,16 @@ public class GameWorldTest extends GameTest {
         assert(world.getDrawmap() != null);
     }
 
+    @Test void testFloorDrawJustPastLeftOrBottomEdgeDrawsNothing(){
+        world.setDimensions(100, 100);
+        DrawWeight weight = (x, y, brushsize) -> 10;
+        world.floorDraw(-1, 50, false, 0, weight);
+        world.floorDraw(50, -1, false, 0, weight);
+        short[][] floor = world.getDrawmap();
+        assert(floor[50 / world.getDrawSize()][0] == 0);
+        assert(floor[0][50 / world.getDrawSize()] == 0);
+    }
+
     @Test void testFloorDrawOutOfBoundsRight(){
         world.setDimensions(100, 100);
         DrawWeight weight = (x, y, brushsize) -> 10;

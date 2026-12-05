@@ -235,7 +235,8 @@ public class GameWorld {
      * @param w         brush giving the weight at each offset, clamped to 0-10
      */
     public void floorDraw(float posx, float posy, boolean erase, int brushsize, DrawWeight w) {
-        int tilex = (int) posx / DRAW_SIZE, tiley = (int) posy / DRAW_SIZE;
+        // floor rather than truncate, so a position just left of or below the map isn't drawn into cell 0
+        int tilex = (int) Math.floor(posx / DRAW_SIZE), tiley = (int) Math.floor(posy / DRAW_SIZE);
         for (int y = -brushsize; y <= brushsize; y++) {
             int offset = brushsize - Math.abs(y);
             for (int x = -offset; x <= offset; x++) {
