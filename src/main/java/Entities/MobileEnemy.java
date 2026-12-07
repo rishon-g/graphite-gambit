@@ -388,9 +388,11 @@ public abstract class MobileEnemy extends Entity implements Nonplayer {
      *
      * <p>
      * The search starts at the player's tile and expands outward up to
-     * {@link #TARGET_SEARCH_RADIUS}. For each candidate tile, the method checks
-     * whether it is inside the map, not blocked, and reachable from the enemy's
-     * current tile. The shortest valid path found is preferred.
+     * {@link #TARGET_SEARCH_RADIUS} one ring at a time. Candidates must be inside
+     * the map and not blocked; reachability is not checked here. Within the first
+     * ring that has a candidate, the tile with the smallest Manhattan distance to
+     * the enemy's tile wins. The enemy's own tile is only returned when the player
+     * is already within attack range.
      * </p>
      *
      * @param player the player being chased
