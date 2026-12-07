@@ -484,21 +484,6 @@ public abstract class MobileEnemy extends Entity implements Nonplayer {
     }
 
     /**
-     * Checks whether a candidate path is a better choice than the current best path.
-     *
-     * <p>A path is considered better if it is non-empty and either no best tile has
-     * been chosen yet or it is shorter than the current best path.</p>
-     *
-     * @param candidatePath the candidate path to evaluate
-     * @param bestTile the current best target tile, or {@code null} if none exists
-     * @param bestPath the current best path
-     * @return true if the candidate path should replace the current best path
-     */
-    private boolean isBetterTargetPath(List<int[]> candidatePath, int[] bestTile, List<int[]> bestPath) {
-        return !candidatePath.isEmpty() && (bestTile == null || candidatePath.size() < bestPath.size());
-    }
-
-    /**
      * Checks whether a target tile lies on the border of the current search ring.
      *
      * @param targetX current candidate tile x-coordinate
