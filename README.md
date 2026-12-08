@@ -93,7 +93,7 @@ java -XstartOnFirstThread -jar target/graphite-gambit-1.0.jar
 ### Tests
 
 ```bash
-mvn test                      # all 348 tests
+mvn test                      # all 349 tests
 mvn test -Dtest=AStarTest     # a single test class
 ```
 

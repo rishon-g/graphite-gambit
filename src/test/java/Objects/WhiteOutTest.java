@@ -1,6 +1,10 @@
 package Objects;
 
 import Entities.Player;
+import Game.GdxGame;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import utils.GameTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -126,5 +130,18 @@ public class WhiteOutTest extends GameTest {
         assertEquals(WhiteOut.SMALL_DEFAULT_HEIGHT, hazard.transform.size.y);
         hazard.playerCollide(mockPlayer);
         verify(mockPlayer, times(1)).modifyHealth(WhiteOut.SMALL_DEFAULT_DAMAGE);
+    }
+
+    @Test
+    public void testRender_DrawsLargeHazardWhiteTintedAtWorldUnitScale() {
+        WhiteOut hazard = new WhiteOut(mockWorld, "Large");
+        hazard.transform.setPosition(512, 640);
+        SpriteBatch batch = mock(SpriteBatch.class);
+
+        hazard.render(batch, 0.1f);
+
+        verify(batch).setColor(Color.WHITE);
+        verify(batch).draw(any(Texture.class), eq(512 * GdxGame.UNIT_SCALE), eq(640 * GdxGame.UNIT_SCALE),
+                eq(WhiteOut.LARGE_DEFAULT_WIDTH * GdxGame.UNIT_SCALE), eq(WhiteOut.LARGE_DEFAULT_HEIGHT * GdxGame.UNIT_SCALE));
     }
 }
