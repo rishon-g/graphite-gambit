@@ -3,11 +3,9 @@ package Screens;
 import Game.*;
 import Game.AudioManager;
 import Screens.GameScreen;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.lang.reflect.Field;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;

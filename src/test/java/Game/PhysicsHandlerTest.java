@@ -2,7 +2,6 @@ package Game;
 
 
 import Components.Transform;
-import Components.Vec2;
 import Entities.*;
 import Objects.*;
 import Game.PhysicsHandler;
