@@ -230,6 +230,12 @@ public class GameWorldTest extends GameTest {
         verify(mockScreen, times(1)).gameEnd(true);
     }
 
+    @Test void loseGameEndsTheGameAsALoss(){
+        world.loseGame();
+        verify(mockScreen, times(1)).gameEnd(false);
+        verify(mockScreen, never()).gameEnd(true);
+    }
+
     @Test void plotPointCollected(){
         world.plotpoints = 2;
         world.plotPointCollected();
