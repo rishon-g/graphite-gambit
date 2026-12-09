@@ -2,7 +2,7 @@ package Game;
 
 /**
  * Helper class for loading entity data from external files.
- * contains name, position, and sprite information for an entity.
+ * contains the type and tile position of an entity; it holds no sprite information.
  * 
  * @author Lane Jacobson
  * @version 1.0
@@ -10,6 +10,6 @@ package Game;
  */
 public class EntityData {
     String type; // entity to be spawned
-    int x;       // x position to be spawned at
-    int y;       // y position to be spawned at
+    int x;       // x tile to be spawned at (scaled by the 128px tile size)
+    int y;       // y tile to be spawned at (scaled by the 128px tile size)
 }
