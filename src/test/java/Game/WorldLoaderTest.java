@@ -1,5 +1,6 @@
 package Game;
 
+import Entities.Player;
 import Screens.GameScreen;
 import utils.GameTest;
 
@@ -350,5 +351,19 @@ public class WorldLoaderTest extends GameTest {
         // both should have been ignored because they aren't TileObjects
         assertEquals(0, world.spawnPoints.size, "plain rectangles should not be parsed as pickups.");
         assertEquals(0, world.entities.size(), "plain rectangles should not be parsed as whiteout entities.");
+    }
+
+    @Test
+    public void testSetWorldConditions_SetsMaxPickupsSpawnIntervalAndGraphiteLoss() {
+        GameWorld world = new GameWorld(-1, mockScreen);
+        int originalLoss = Player.MOVEMENT_HEALTH_LOSS;
+        try {
+            worldLoader.setWorldConditions(world, 14, 1.0f, -4);
+            assertEquals(14, world.maxPickups);
+            assertEquals(1.0f, world.spawnInterval);
+            assertEquals(-4, Player.MOVEMENT_HEALTH_LOSS, "the loss is static, so it applies to every player");
+        } finally {
+            Player.MOVEMENT_HEALTH_LOSS = originalLoss;
+        }
     }
 }
