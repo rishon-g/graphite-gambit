@@ -141,6 +141,18 @@ public class TransformTest {
     }
 
     @Test
+    void testCollidesInsideFromTheSmallerTransform(){
+        // PhysicsHandler asks the moving box whether it hits a wall, so the contained box must report the overlap too
+        input.setPosition(5, 5);
+        input.setScale(5, 5);
+
+        result.setPosition(0, 0);
+        result.setScale(20, 20);
+
+        assertTrue(input.collides(result));
+    }
+
+    @Test
     void testCollidesPointInside(){
         input.setPosition(0, 0);
         input.setScale(10, 10);
